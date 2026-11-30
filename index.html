@@ -461,6 +461,11 @@ async function fetchJson(url) {
   if (!r.ok) throw new Error("http " + r.status);
   return r.json();
 }
+// Data files normally sit in data/, but also work when uploaded next to index.html.
+async function dataFile(name) {
+  try { return await fetchJson("data/" + name + "?t=" + Date.now()); }
+  catch { return fetchJson(name + "?t=" + Date.now()); }
+}
 async function refresh() {
   try {
     if (st.live) {
@@ -470,14 +475,14 @@ async function refresh() {
       applyAll(j.data); st.cached = false;
       st.backendEmpty = ["tasks", "decisions", "stages", "log"].every(k => !Object.keys(j.data[k] || {}).length);
     } else {
-      applyAll(await fetchJson("data/shared.json?t=" + Date.now())); st.cached = true;
+      applyAll(await dataFile("shared.json")); st.cached = true;
     }
     st.syncError = false; st.lastSync = new Date();
   } catch (e) {
     console.warn("refresh failed", e);
     st.syncError = true;
     if (!st.loaded.tasks || st.loaded.tasks === "error") {
-      try { applyAll(await fetchJson("data/shared.json?t=" + Date.now())); st.cached = true; }
+      try { applyAll(await dataFile("shared.json")); st.cached = true; }
       catch { for (const k of Object.keys(st.loaded)) st.loaded[k] = "error"; }
     }
   }
@@ -562,7 +567,7 @@ async function importSnapshot(btn) {
   if (!st.me.id) { askWho(); return; }
   btn.disabled = true; btn.textContent = "מייבא…";
   try {
-    const snap = await fetchJson("data/shared.json?t=" + Date.now());
+    const snap = await dataFile("shared.json");
     const writes = [];
     for (const [collection, docs] of Object.entries(snap)) for (const [id, data] of Object.entries(docs)) writes.push({ op: "set", collection, id, data });
     const r = await fetch(CFG.apiUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ key: CFG.editKey || "", op: "bulk", writes }) });
@@ -1069,7 +1074,7 @@ function renderFindings() {
 // ---------- boot ----------
 async function loadData() {
   try {
-    const [judges, pipeline, findings, meta] = await Promise.all(["judges", "pipeline", "findings", "meta"].map(n => fetch("data/" + n + ".json").then(r => { if (!r.ok) throw new Error(n); return r.json(); })));
+    const [judges, pipeline, findings, meta] = await Promise.all(["judges", "pipeline", "findings", "meta"].map(n => dataFile(n + ".json")));
     st.data = { judges, pipeline, findings, meta };
     renderKpis();
     route();
