@@ -1,0 +1,1088 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>מעבדת גיל וערעור</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Frank+Ruhl+Libre:wght@500;700&display=swap">
+<style>
+/* Layout: a law-report reading room. A quiet ink-and-paper frame, a sticky tab bar,
+   each tab a single column of panels; colour is reserved for status and data. */
+:root{
+  --bg:#f3f4f7; --surface:#ffffff; --surface-2:#eef0f4; --ink:#18202e; --ink-2:#4e5869; --ink-3:#7a8394;
+  --line:#dde1e8; --line-2:#c9cfd9; --accent:#24427a; --accent-soft:#e3e9f5; --on-accent:#ffffff;
+  --good:#1f7a4d; --good-bg:#e2f2e9; --warn:#9a6400; --warn-bg:#fbf0d9; --bad:#b03a35; --bad-bg:#f8e3e1;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a;
+  --q0:#eef2f8; --q1:#cde2fb; --q2:#9ec5f4; --q3:#6da7ec; --q4:#3987e5; --q5:#256abf; --q6:#184f95;
+  --display:"Frank Ruhl Libre", "David Libre", Georgia, serif;
+  --body:"Assistant", "Segoe UI", system-ui, sans-serif;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11151c; --surface:#181e28; --surface-2:#1f2633; --ink:#e7eaf0; --ink-2:#aab2c0; --ink-3:#808a9b;
+  --line:#2a3240; --line-2:#3a4456; --accent:#93b1e6; --accent-soft:#223252; --on-accent:#0f1420;
+  --good:#5cc48d; --good-bg:#16301f; --warn:#e3a93b; --warn-bg:#33270f; --bad:#ee7d76; --bad-bg:#3a1d1c;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70;
+  --q0:#1d2430; --q1:#173253; --q2:#184f95; --q3:#1c5cab; --q4:#2a78d6; --q5:#5598e7; --q6:#9ec5f4;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11151c; --surface:#181e28; --surface-2:#1f2633; --ink:#e7eaf0; --ink-2:#aab2c0; --ink-3:#808a9b;
+  --line:#2a3240; --line-2:#3a4456; --accent:#93b1e6; --accent-soft:#223252; --on-accent:#0f1420;
+  --good:#5cc48d; --good-bg:#16301f; --warn:#e3a93b; --warn-bg:#33270f; --bad:#ee7d76; --bad-bg:#3a1d1c;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70;
+  --q0:#1d2430; --q1:#173253; --q2:#184f95; --q3:#1c5cab; --q4:#2a78d6; --q5:#5598e7; --q6:#9ec5f4;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;direction:rtl}
+.who select{background:var(--surface);border:1px solid var(--line-2);border-radius:8px;padding:5px 10px;font-weight:600}
+.who select.attn{border-color:var(--warn);box-shadow:0 0 0 3px var(--warn-bg)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+h1,h2,h3{font-family:var(--display);font-weight:700;text-wrap:balance;margin:0;color:var(--ink)}
+h1{font-size:clamp(26px,4vw,34px);line-height:1.15}
+h2{font-size:21px}
+h3{font-size:17px}
+p{margin:0}
+.num{font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+a{color:var(--accent)}
+
+/* header */
+header.top{background:var(--surface);border-bottom:1px solid var(--line)}
+header.top .wrap{padding-block:22px 0;display:grid;gap:14px}
+.title-row{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+.eyebrow{font-size:12px;letter-spacing:.06em;color:var(--ink-3);font-weight:600}
+.thesis{color:var(--ink-2);max-width:68ch;margin-top:6px}
+.who{display:flex;align-items:center;gap:8px;color:var(--ink-2);font-size:13px}
+.who img{width:26px;height:26px;border-radius:50%}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:0;scrollbar-width:none}
+nav.tabs a{flex:none;text-decoration:none;color:var(--ink-2);padding:12px 14px 11px;border-bottom:2px solid transparent;font-weight:600;white-space:nowrap}
+nav.tabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+nav.tabs a .badge{margin-inline-start:6px}
+
+main .wrap{display:grid;gap:22px;padding-block:24px 0}
+section[data-view]{display:grid;gap:22px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;display:grid;gap:14px;min-width:0}
+.panel-head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between}
+.sub{color:var(--ink-3);font-size:13px}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+.note{font-size:13px;color:var(--ink-2);background:var(--surface-2);border-radius:8px;padding:10px 12px}
+.banner{border:1px solid var(--warn);background:var(--warn-bg);color:var(--ink);border-radius:var(--r);padding:12px 16px;display:flex;gap:10px;align-items:flex-start}
+.banner b{color:var(--warn)}
+
+/* pills */
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px;white-space:nowrap;border:1px solid transparent}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.good{color:var(--good);background:var(--good-bg)}
+.pill.warn{color:var(--warn);background:var(--warn-bg)}
+.pill.bad{color:var(--bad);background:var(--bad-bg)}
+.pill.idle{color:var(--ink-2);background:var(--surface-2)}
+.pill.info{color:var(--accent);background:var(--accent-soft)}
+.badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:700}
+
+/* pipeline */
+.pipeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;counter-reset:st}
+.stage{border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:grid;gap:8px;background:var(--surface);align-content:start;position:relative}
+.stage[data-status="done"]{border-top:3px solid var(--good)}
+.stage[data-status="active"]{border-top:3px solid var(--accent)}
+.stage[data-status="blocked"]{border-top:3px solid var(--bad)}
+.stage[data-status="todo"]{border-top:3px solid var(--line-2)}
+.stage .step{font-size:12px;color:var(--ink-3);font-weight:600}
+.stage h3{font-size:16px}
+.stage p{font-size:13px;color:var(--ink-2)}
+.stage .metrics{display:grid;gap:2px;font-size:13px}
+.stage .metrics div{display:flex;justify-content:space-between;gap:8px}
+.stage .metrics span:last-child{font-weight:700;font-variant-numeric:tabular-nums}
+
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;gap:2px}
+.kpi .v{font-family:var(--display);font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.kpi .l{font-size:13px;color:var(--ink-2)}
+.kpi .s{font-size:12px;color:var(--ink-3)}
+.kpi.bad .v{color:var(--bad)}
+
+/* lists */
+.list{display:grid;gap:0}
+.row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .t{font-weight:600}
+.row .d{font-size:13px;color:var(--ink-2)}
+.empty{color:var(--ink-3);font-size:14px;padding:8px 0}
+
+/* buttons & forms */
+.btn{border:1px solid var(--line-2);background:var(--surface);border-radius:8px;padding:6px 12px;cursor:pointer;font-weight:600;font-size:14px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.small{padding:3px 9px;font-size:13px}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--ink-2)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.field{display:grid;gap:4px;font-size:13px;color:var(--ink-2);min-width:0}
+.field input,.field select,.field textarea{background:var(--surface);border:1px solid var(--line-2);border-radius:8px;padding:7px 10px;color:var(--ink);width:100%}
+.field textarea{min-height:76px;resize:vertical}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end}
+.toolbar .field{min-width:140px}
+.seg{display:inline-flex;border:1px solid var(--line-2);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--surface);padding:6px 12px;cursor:pointer;font-weight:600;font-size:13px;color:var(--ink-2)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.editor{border:1px solid var(--accent);border-radius:var(--r);padding:16px;display:grid;gap:12px;background:var(--surface)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start}
+
+/* kanban */
+.board{display:grid;grid-template-columns:repeat(4,minmax(220px,1fr));gap:12px;overflow-x:auto;padding-bottom:4px}
+.col{background:var(--surface-2);border-radius:var(--r);padding:10px;display:grid;gap:8px;align-content:start;min-height:160px}
+.col.drop{outline:2px dashed var(--accent);outline-offset:-4px}
+.col-head{display:flex;justify-content:space-between;align-items:center;padding:2px 4px 4px;font-weight:700}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:grid;gap:6px;cursor:pointer;text-align:start}
+.card:hover{border-color:var(--line-2)}
+.card[data-prio="high"]{border-inline-start:3px solid var(--bad)}
+.card[data-prio="med"]{border-inline-start:3px solid var(--warn)}
+.card .t{font-weight:600}
+.card .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--ink-3)}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;background:var(--surface-2);border-radius:6px;padding:1px 7px;color:var(--ink-2)}
+.chip img{width:16px;height:16px;border-radius:50%}
+.overdue{color:var(--bad);font-weight:600}
+
+/* tables */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;text-align:start;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:12px;color:var(--ink-3);font-weight:600;background:var(--surface-2);position:sticky;top:0;cursor:pointer;user-select:none}
+td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--surface-2)}
+tbody tr[aria-selected="true"]{background:var(--accent-soft)}
+
+/* charts */
+.chart{width:100%;overflow-x:auto}
+.chart svg{display:block;max-width:none;direction:ltr}
+.chart svg.fluid{width:100%;height:auto}
+.chart text{fill:var(--ink-2);font-family:var(--body);font-size:11px}
+.chart .axis line,.chart .grid line{stroke:var(--line)}
+.chart .lbl{fill:var(--ink);font-size:12px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-2);align-items:center}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.tip{position:fixed;z-index:20;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;line-height:1.45;border-radius:6px;padding:7px 10px;max-width:260px;opacity:0;transition:opacity .08s}
+.tip.on{opacity:1}
+
+/* judge card */
+.jcard{display:grid;gap:14px}
+.jfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;font-size:14px}
+.jfacts div span{display:block;font-size:12px;color:var(--ink-3)}
+.jfacts div b{font-variant-numeric:tabular-nums}
+.loading{color:var(--ink-3)}
+.status-line{font-size:12px;color:var(--ink-3)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:640px){.board{grid-template-columns:repeat(4,82vw)} .panel{padding:14px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="title-row">
+      <div>
+        <div class="eyebrow">מחקר עם ד"ר רועי בהרד · שופטי בתי משפט השלום</div>
+        <h1>גיל, קידום וערעור</h1>
+        <p class="thesis">ההשערה: שופט שכבר לא צפוי להתקדם בגלל גילו חושש פחות מהיפוך פסיקתו, ולכן שיעור השינוי בערעור עולה אחרי הגיל שבו נסגר הסיכוי לקידום.</p>
+      </div>
+      <div class="who" id="who"></div>
+    </div>
+  </div>
+  <nav class="tabs" aria-label="לשוניות">
+    <div class="wrap" id="tabs">
+      <a href="#overview">תמונת מצב</a>
+      <a href="#tasks">משימות <span class="badge" id="badge-tasks" hidden></span></a>
+      <a href="#judges">שופטים</a>
+      <a href="#data">נתונים ואיכות</a>
+      <a href="#findings">ממצאים</a>
+      <a href="#decisions">החלטות <span class="badge" id="badge-dec" hidden></span></a>
+    </div>
+  </nav>
+</header>
+
+<main><div class="wrap">
+
+<!-- ================= OVERVIEW ================= -->
+<section data-view="overview">
+  <div class="panel">
+    <div class="panel-head"><h2>צינור המחקר</h2><span class="sub" id="stages-updated"></span></div>
+    <div class="pipeline" id="pipeline"><p class="loading">טוען את שלבי המחקר…</p></div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-head"><h2>איכות הנתונים</h2><span class="sub">מה יש, מה חסר ומה צריך לבדוק</span></div>
+      <div class="list" id="quality"><p class="loading">טוען…</p></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>ממתין להחלטה</h2><a href="#decisions" class="sub">כל ההחלטות</a></div>
+      <div class="list" id="pending"><p class="loading">טוען…</p></div>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-head"><h2>המשימות שלי</h2><a href="#tasks" class="sub">ללוח המשימות</a></div>
+      <div class="list" id="mytasks"><p class="loading">טוען…</p></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>פעילות אחרונה</h2></div>
+      <div class="list" id="activity"><p class="loading">טוען…</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TASKS ================= -->
+<section data-view="tasks" hidden>
+  <div class="panel">
+    <div class="panel-head">
+      <h2>משימות</h2>
+      <div class="toolbar">
+        <label class="field">אחראי
+          <select id="f-assignee"><option value="">כולם</option></select></label>
+        <label class="field">שלב
+          <select id="f-stage"><option value="">כל השלבים</option></select></label>
+        <button class="btn primary" id="new-task">משימה חדשה</button>
+      </div>
+    </div>
+    <div id="task-editor-slot"></div>
+    <div class="board" id="board"></div>
+    <p class="status-line" id="tasks-status"></p>
+  </div>
+</section>
+
+<!-- ================= JUDGES ================= -->
+<section data-view="judges" hidden>
+  <div class="panel">
+    <div class="panel-head">
+      <div><h2>שופטים וחלונות המחקר</h2>
+        <p class="sub">כל שופט נבדק מגיל 45 ועד הפרישה (או הקידום). כל משבצת היא שנה; הצבע מראה כמה פסקי דין יש לנו באותה שנה.</p></div>
+      <div class="toolbar">
+        <label class="field">חיפוש
+          <input id="j-search" type="search" placeholder="שם שופט"></label>
+        <label class="field">קבוצה
+          <select id="j-group"><option value="">כל הקבוצות</option></select></label>
+        <div class="field">סף גיל
+          <div class="seg" id="j-th"><button data-v="55">55</button><button data-v="58" aria-pressed="true">58</button><button data-v="60">60</button></div></div>
+      </div>
+    </div>
+    <div class="legend" id="tl-legend"></div>
+    <div class="chart" id="timeline"></div>
+  </div>
+  <div class="panel" id="judge-card"><p class="empty">לחצו על שופט בציר הזמן או בטבלה כדי לראות את הכרטיס שלו.</p></div>
+  <div class="panel">
+    <div class="panel-head"><h2>טבלת שופטים</h2><button class="btn small" id="dl-judges">הורדת CSV</button></div>
+    <div class="table-wrap"><table id="j-table"></table></div>
+  </div>
+</section>
+
+<!-- ================= DATA ================= -->
+<section data-view="data" hidden>
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-head"><h2>פסקי דין בתקדין לפי שנה</h2><span class="sub">כל 64 השופטים יחד</span></div>
+      <div class="legend"><span><i style="background:var(--s1)"></i>אזרחי</span><span><i style="background:var(--s2)"></i>פלילי</span></div>
+      <div class="chart" id="cov-chart"></div>
+      <p class="note">הכיסוי לא אחיד: כמעט אין פסקי דין לפני 2001, יש קפיצה ב־2009–2011, ובפלילי חסר אחרי 2012. לכן שיעור הערעור (ערעורים מתוך פסקי דין) עדיין לא שמיש.</p>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>ערעורים לפי שנת פסק הדין המקורי</h2><span class="sub">המפרט הראשי</span></div>
+      <div class="chart" id="app-chart"></div>
+      <p class="note">הערעורים יציבים יותר מפסקי הדין לאורך השנים, וזה רמז לכך שהחוסר הוא במכנה ולא בערעורים.</p>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h2>תוצאות הערעורים במפרט הראשי</h2><span class="sub" id="outcomes-sub"></span></div>
+    <div class="chart" id="outcomes-chart"></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h2>הגדרות וכללי ספירה</h2></div>
+    <div class="list" id="dictionary"></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h2>מאיפה המספרים</h2><span class="sub" id="meta-gen"></span></div>
+    <p class="sub">הנתונים בעמוד נבנים מהטבלאות בתיקיית הפרויקט בסקריפט <code>dashboard/build_data.py</code>, שרק קורא אותן. מוצגים רק סיכומים ופרטי שופטים ציבוריים, בלי טקסט של פסקי דין.</p>
+    <div class="table-wrap"><table id="sources"></table></div>
+  </div>
+</section>
+
+<!-- ================= FINDINGS ================= -->
+<section data-view="findings" hidden>
+  <div class="banner" role="note"><b>תרגיל היתכנות, לא תוצאה.</b><span>הסיווג נבדק רק על ידי סוכני Claude, המכנה חלקי, ונבדקו הרבה מפרטים. לא לצטט את המספרים כממצא.</span></div>
+  <div class="panel">
+    <div class="panel-head"><div><h2>שיעור השינוי בערעור לפי גיל</h2><p class="sub">שיעור רחב: התקבל, התקבל חלקית, הוחזר או נמחק בהמלצת בית המשפט, מתוך הערעורים שהוכרעו. הרצועה היא רווח סמך של 95%.</p></div></div>
+    <div class="legend" id="age-legend"></div>
+    <div class="chart" id="age-chart"></div>
+  </div>
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-head"><h2>לפני ואחרי סף הגיל, בתוך כל שופט</h2></div>
+      <div class="table-wrap"><table id="ba-table"></table></div>
+      <p class="sub">הפרש = שיעור אחרי הסף פחות שיעור לפני הסף, בנקודות אחוז. "במרוץ" = כל השופטים שעוד יכלו להתקדם.</p>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>רגרסיות עיקריות</h2></div>
+      <div class="table-wrap"><table id="reg-table"></table></div>
+      <p class="sub">המקדם בנקודות אחוז, עם טעות התקן בסוגריים.</p>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><div><h2>כמה שופטים צריך?</h2><p class="sub">האפקט הקטן ביותר שאפשר לזהות (בנקודות אחוז) לפי מספר השופטים במרוץ. אפקט סביר הוא 5–8 נקודות.</p></div></div>
+    <div class="chart" id="power-chart"></div>
+  </div>
+</section>
+
+<!-- ================= DECISIONS ================= -->
+<section data-view="decisions" hidden>
+  <div class="panel">
+    <div class="panel-head">
+      <h2>יומן החלטות</h2>
+      <div class="toolbar">
+        <div class="seg" id="d-filter"><button data-v="open" aria-pressed="true">פתוחות</button><button data-v="all">הכול</button></div>
+        <button class="btn primary" id="new-dec">שאלה להחלטה</button>
+      </div>
+    </div>
+    <div id="dec-editor-slot"></div>
+    <div class="list" id="dec-list"><p class="loading">טוען…</p></div>
+  </div>
+</section>
+
+</div></main>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(() => {
+"use strict";
+// ---------- helpers ----------
+const $ = (s, r = document) => r.querySelector(s);
+const SVGNS = "http://www.w3.org/2000/svg";
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (k === "class") el.className = v;
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) el.append(c instanceof Node ? c : String(c));
+  return el;
+}
+function s(tag, attrs, text) {
+  const el = document.createElementNS(SVGNS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) if (v != null) el.setAttribute(k, v);
+  if (text != null) el.textContent = String(text);
+  return el;
+}
+const fmt = n => n == null ? "—" : Number(n).toLocaleString("he-IL");
+const pct = (v, d = 0) => v == null ? "—" : (v * 100).toFixed(d) + "%";
+const LRI = t => "\u2066" + t + "\u2069";
+const pp = v => v == null ? "—" : LRI((v >= 0 ? "+" : "−") + Math.abs(v * 100).toFixed(1));
+const nowIso = () => new Date().toISOString();
+const dateHe = iso => { if (!iso) return ""; const d = new Date(iso); return isNaN(d) ? iso : d.toLocaleDateString("he-IL", { day: "numeric", month: "numeric", year: "numeric" }); };
+const safeUrl = u => (typeof u === "string" && u.startsWith("https://")) ? u : null;
+const tip = $("#tip");
+function showTip(e, lines) {
+  tip.replaceChildren(...lines.map((l, i) => h("div", i === 0 ? { style: "font-weight:700" } : {}, l)));
+  tip.classList.add("on");
+  const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8), y = Math.min(e.clientY + 14, innerHeight - tip.offsetHeight - 8);
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+const hideTip = () => tip.classList.remove("on");
+const ls = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+             set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+
+// ---------- constants ----------
+const STATUS = { todo: "לביצוע", doing: "בעבודה", review: "ממתין לאישור", done: "הושלם" };
+const PRIO = { high: "גבוהה", med: "בינונית", low: "נמוכה" };
+const STAGE_STATUS = { done: ["הושלם", "good"], active: ["בעבודה", "info"], blocked: ["חסום", "bad"], todo: ["טרם התחיל", "idle"] };
+const LEVEL = { good: "תקין", warn: "לבדוק", bad: "בעיה" };
+const GROUP_ORDER = ["core", "ext", "ext_old", "ext_old_flag", "late_control", "comparison"];
+const GROUP_LABEL = { core: "מרכזית", ext: "מורחבת", ext_old: "ותיקים", ext_old_flag: "ותיקים (סימון)", late_control: "מינוי מאוחר", comparison: "השוואה (קודמו)" };
+const OUTCOME_LABEL = { accepted: "התקבל", partial: "התקבל חלקית", remanded: "הוחזר לשלום", withdrawn_court_rec: "נמחק בהמלצת ביהמ\"ש", rejected: "נדחה", leave_denied: "רשות ערעור נדחתה", settled: "פשרה", withdrawn_other: "נמחק/נמשך (אחר)", other: "ללא הכרעה סופית" };
+const CHANGED = new Set(["accepted", "partial", "remanded", "withdrawn_court_rec"]);
+
+// ---------- state ----------
+const CFG = window.LAB_CONFIG || {};
+const PEOPLE = (Array.isArray(CFG.people) && CFG.people.length) ? CFG.people : [{ id: "pi", name: "ד\"ר רועי בהרד" }, { id: "ra", name: "עוזר/ת המחקר" }];
+const st = {
+  data: null, me: { id: PEOPLE.some(p => p.id === ls.get("me", "")) ? ls.get("me", "") : "" },
+  live: !!CFG.apiUrl, cached: false, syncError: false, lastSync: null, writing: 0,
+  tasks: [], decisions: [], stages: [], log: [],
+  loaded: { tasks: false, decisions: false, stages: false, log: false },
+  th: 58, jGroup: "", jSearch: "", jSel: null, jSort: ["window_start", 1],
+  fAssignee: ls.get("fAssignee", ""), fStage: ls.get("fStage", ""), decFilter: "open",
+  editingTask: null, editingDec: null,
+};
+
+// ---------- routing ----------
+const VIEWS = ["overview", "tasks", "judges", "data", "findings", "decisions"];
+function route() {
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "overview";
+  document.querySelectorAll("section[data-view]").forEach(sec => sec.hidden = sec.dataset.view !== v);
+  document.querySelectorAll("#tabs a").forEach(a => { if (a.getAttribute("href") === "#" + v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  if (v === "tasks") renderBoard();
+  if (v === "judges") renderJudges();
+  if (v === "data") renderData();
+  if (v === "findings") renderFindings();
+}
+addEventListener("hashchange", route);
+
+// ---------- people ----------
+function personIds() { return PEOPLE.map(p => p.id); }
+function personName(id) {
+  if (!id) return "לא משויך";
+  if (id === "claude") return "Claude";
+  const p = PEOPLE.find(x => x.id === id);
+  const n = p ? p.name : "חבר/ת צוות";
+  return id === st.me.id ? n + " (אני)" : n;
+}
+function personChip(id) { return h("span", { class: "chip" }, personName(id)); }
+
+// ---------- shared store (Google Sheet through Apps Script, or a read-only snapshot) ----------
+function applyAll(all) {
+  const toList = o => Object.entries(o || {}).map(([id, d]) => ({ _id: id, ...d }));
+  st.tasks = toList(all.tasks);
+  st.decisions = toList(all.decisions);
+  st.stages = toList(all.stages).sort((a, b) => (a.order || 0) - (b.order || 0));
+  st.log = toList(all.log).sort((a, b) => (b.at || "").localeCompare(a.at || ""));
+  for (const k of Object.keys(st.loaded)) st.loaded[k] = true;
+}
+async function fetchJson(url) {
+  const r = await fetch(url, { cache: "no-store" });
+  if (!r.ok) throw new Error("http " + r.status);
+  return r.json();
+}
+async function refresh() {
+  try {
+    if (st.live) {
+      const j = await fetchJson(CFG.apiUrl + (CFG.apiUrl.includes("?") ? "&" : "?") + "t=" + Date.now());
+      if (!j.ok) throw new Error(j.error || "server");
+      if (st.writing) return;            // a save is in flight; the next refresh picks it up
+      applyAll(j.data); st.cached = false;
+      st.backendEmpty = ["tasks", "decisions", "stages", "log"].every(k => !Object.keys(j.data[k] || {}).length);
+    } else {
+      applyAll(await fetchJson("data/shared.json?t=" + Date.now())); st.cached = true;
+    }
+    st.syncError = false; st.lastSync = new Date();
+  } catch (e) {
+    console.warn("refresh failed", e);
+    st.syncError = true;
+    if (!st.loaded.tasks || st.loaded.tasks === "error") {
+      try { applyAll(await fetchJson("data/shared.json?t=" + Date.now())); st.cached = true; }
+      catch { for (const k of Object.keys(st.loaded)) st.loaded[k] = "error"; }
+    }
+  }
+  renderShared();
+}
+function initStore() {
+  refresh();
+  if (st.live) {
+    setInterval(() => { if (document.visibilityState === "visible" && !st.writing) refresh(); }, 30000);
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && !st.writing) refresh(); });
+  }
+}
+async function write(path, body, mode = "set") {
+  if (!st.live) throw new Error("read-only");
+  if (!st.me.id) { askWho(); throw new Error("who"); }
+  const [collection, id] = path.split("/");
+  const list = st[collection], i = list.findIndex(x => x._id === id);
+  if (mode === "delete") { if (i >= 0) list.splice(i, 1); }
+  else if (mode === "update" && i >= 0) list[i] = { ...list[i], ...body };
+  else if (i >= 0) list[i] = { _id: id, ...body }; else list.push({ _id: id, ...body });
+  renderShared();
+  st.writing++;
+  try {
+    const r = await fetch(CFG.apiUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ key: CFG.editKey || "", op: mode, collection, id, data: body || {} }) });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || "failed");
+  } catch (e) {
+    st.writing--; await refresh(); throw e;
+  }
+  st.writing--;
+}
+const newId = p => p + "-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+async function logAct(text) {
+  try { await write("log/" + newId("l"), { at: nowIso(), who: st.me.id || "", text }); } catch {}
+}
+const canEditUI = () => st.live && !st.cached;
+
+function askWho() {
+  const s = $("#who-sel");
+  if (s) { s.classList.add("attn"); s.focus(); }
+  const msg = "לפני עריכה, בחרו בראש העמוד מי אתם.";
+  const ts = $("#tasks-status"); if (ts) ts.textContent = msg;
+}
+function renderWho() {
+  const w = $("#who");
+  if (document.activeElement && document.activeElement.id === "who-sel") return;
+  w.replaceChildren();
+  if (st.live) {
+    const sel = h("select", { id: "who-sel", "aria-label": "מי אתם" });
+    fillSelect(sel, PEOPLE.map(p => [p.id, p.name]), st.me.id, "מי אתם?");
+    if (!st.me.id) sel.classList.add("attn");
+    sel.addEventListener("change", e => { st.me.id = e.target.value; ls.set("me", st.me.id); sel.classList.remove("attn"); renderShared(); });
+    w.append(sel);
+  }
+  if (!st.live || st.cached) w.append(h("span", { class: "pill idle" }, st.live ? "עותק שמור, צפייה בלבד" : "צפייה בלבד"));
+  if (st.syncError && st.live) w.append(h("span", { class: "pill bad" }, "אין חיבור לשרת"));
+  else if (st.lastSync && st.live) w.append(h("span", { class: "sub" }, "עודכן " + st.lastSync.toLocaleTimeString("he-IL", { hour: "2-digit", minute: "2-digit" })));
+}
+
+let sharedQueued = false;
+function renderShared() {
+  if (sharedQueued) return; sharedQueued = true;
+  setTimeout(() => {
+    sharedQueued = false;
+    renderPipeline(); renderQuality(); renderPending(); renderMyTasks(); renderActivity();
+    if (!st.editingTask) renderBoard(); else renderBoardColumnsOnly();
+    if (!st.editingDec) renderDecisions();
+    renderBadges(); renderWho();
+    if (st.jSel && st.data) renderJudgeCard();
+  }, 0);
+}
+function loadingState(key, emptyText) {
+  const v = st.loaded[key];
+  if (v === false) return h("p", { class: "loading" }, "טוען…");
+  if (v === "error") return h("p", { class: "empty" }, "לא ניתן לטעון את המשימות וההחלטות. בדקו את החיבור לאינטרנט ונסו לרענן.");
+  return h("p", { class: "empty" }, emptyText);
+}
+
+// ---------- overview ----------
+async function importSnapshot(btn) {
+  if (!st.me.id) { askWho(); return; }
+  btn.disabled = true; btn.textContent = "מייבא…";
+  try {
+    const snap = await fetchJson("data/shared.json?t=" + Date.now());
+    const writes = [];
+    for (const [collection, docs] of Object.entries(snap)) for (const [id, data] of Object.entries(docs)) writes.push({ op: "set", collection, id, data });
+    const r = await fetch(CFG.apiUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ key: CFG.editKey || "", op: "bulk", writes }) });
+    const j = await r.json(); if (!j.ok) throw new Error(j.error || "failed");
+    st.backendEmpty = false; await refresh();
+  } catch (e) { btn.disabled = false; btn.textContent = "הייבוא נכשל. לנסות שוב"; console.warn(e); }
+}
+function renderPipeline() {
+  const el = $("#pipeline"); el.replaceChildren();
+  if (st.live && st.backendEmpty && canEditUI()) {
+    el.append(h("div", { class: "note", style: "grid-column:1/-1;display:flex;gap:12px;align-items:center;flex-wrap:wrap" },
+      h("span", {}, "הגיליון עדיין ריק. אפשר לייבא אליו את שלבי המחקר, המשימות וההחלטות הקיימים."),
+      h("button", { class: "btn primary small", onclick: e => importSnapshot(e.currentTarget) }, "ייבוא הנתונים הקיימים")));
+    return;
+  }
+  if (!st.stages.length) { el.append(loadingState("stages", "עוד לא הוגדרו שלבים. Claude יוסיף אותם בסשן הבא.")); return; }
+  st.stages.forEach((sg, i) => {
+    const [lab, cls] = STAGE_STATUS[sg.status] || STAGE_STATUS.todo;
+    el.append(h("div", { class: "stage", "data-status": sg.status || "todo" },
+      h("div", { style: "display:flex;justify-content:space-between;align-items:center;gap:8px" },
+        h("span", { class: "step" }, "שלב " + (i + 1)), h("span", { class: "pill " + cls }, lab)),
+      h("h3", {}, sg.title || ""),
+      sg.summary ? h("p", {}, sg.summary) : null,
+      (sg.metrics || []).length ? h("div", { class: "metrics" }, (sg.metrics || []).map(m => h("div", {}, h("span", {}, m.label), h("span", {}, m.value)))) : null,
+      sg.updated_at ? h("span", { class: "status-line" }, "עודכן " + dateHe(sg.updated_at) + (sg.updated_by ? " · " + personName(sg.updated_by) : "")) : null
+    ));
+  });
+  const latest = st.stages.map(x => x.updated_at || "").sort().pop();
+  $("#stages-updated").textContent = latest ? "עדכון אחרון: " + dateHe(latest) : "";
+}
+function renderKpis() {
+  const c = st.data.pipeline.counts, el = $("#kpis");
+  const linkPct = c.appeals_linked_to_ruling / c.appeals;
+  const tiles = [
+    { v: fmt(c.judges), l: "שופטים במדגם", s: `${c.groups.core + c.groups.ext + c.groups.ext_old + c.groups.ext_old_flag} במרוץ · ${c.groups.late_control} מינוי מאוחר · ${c.groups.comparison} השוואה` },
+    { v: fmt(c.rulings_usable), l: "פסקי דין שמישים בשלום", s: `מתוך ${fmt(c.rulings)} רשומות מתקדין` },
+    { v: fmt(c.appeals_main_decided), l: "ערעורים שהוכרעו (מפרט ראשי)", s: `מתוך ${fmt(c.appeals)} ערעורים מקושרים לשופטים` },
+    { v: pct(linkPct), l: "ערעורים שנמצא להם פסק הדין המקורי", s: "המכנה חלקי, ולכן שיעור הערעור עוד לא שמיש", cls: "bad" },
+  ];
+  el.replaceChildren(...tiles.map(t => h("div", { class: "kpi " + (t.cls || "") }, h("span", { class: "v" }, t.v), h("span", { class: "l" }, t.l), h("span", { class: "s" }, t.s))));
+}
+function renderQuality() {
+  const el = $("#quality"); el.replaceChildren();
+  const items = st.stages.flatMap(sg => (sg.quality || []).map(q => ({ ...q, stage: sg.title })));
+  if (!items.length) { el.append(loadingState("stages", "עוד אין פריטי איכות.")); return; }
+  const order = { bad: 0, warn: 1, good: 2 };
+  items.sort((a, b) => (order[a.level] ?? 3) - (order[b.level] ?? 3));
+  for (const q of items) el.append(h("div", { class: "row" },
+    h("span", { class: "pill " + (q.level || "idle") }, LEVEL[q.level] || "—"),
+    h("div", {}, h("div", { class: "t" }, q.label || ""), q.note ? h("div", { class: "d" }, q.note) : null),
+    h("span", { class: "sub" }, q.stage || "")));
+}
+function renderPending() {
+  const el = $("#pending"); el.replaceChildren();
+  const open = st.decisions.filter(d => d.status === "open").sort((a, b) => (a.created_at || "").localeCompare(b.created_at || ""));
+  if (!open.length) { el.append(loadingState("decisions", "אין החלטות פתוחות.")); return; }
+  for (const d of open.slice(0, 6)) el.append(decisionRow(d, true));
+}
+function renderMyTasks() {
+  const el = $("#mytasks"); el.replaceChildren();
+  const mine = st.tasks.filter(t => t.status !== "done" && st.me.id && t.assignee === st.me.id);
+  const list = mine.length ? mine : [];
+  if (!list.length) {
+    el.append(loadingState("tasks", st.me.id ? "אין משימות פתוחות שמשויכות אליך." : "בחרו בראש העמוד מי אתם כדי לראות את המשימות שלכם."));
+    const unassigned = st.tasks.filter(t => t.status !== "done" && !t.assignee).length;
+    if (unassigned) el.append(h("p", { class: "sub" }, `${unassigned} משימות פתוחות לא משויכות לאף אחד.`));
+    return;
+  }
+  for (const t of sortTasks(list).slice(0, 6)) el.append(taskRow(t));
+}
+function taskRow(t) {
+  const over = t.due && t.status !== "done" && t.due < new Date().toISOString().slice(0, 10);
+  return h("div", { class: "row" },
+    h("span", { class: "pill " + ({ todo: "idle", doing: "info", review: "warn", done: "good" }[t.status] || "idle") }, STATUS[t.status] || ""),
+    h("div", {}, h("a", { href: "#tasks", class: "t", onclick: () => { st.editingTask = t._id; } }, t.title || ""), t.due ? h("div", { class: "d " + (over ? "overdue" : "") }, "יעד: " + dateHe(t.due)) : null),
+    h("span", { class: "sub" }, PRIO[t.priority] ? "עדיפות " + PRIO[t.priority] : ""));
+}
+function renderActivity() {
+  const el = $("#activity"); el.replaceChildren();
+  if (!st.log.length) { el.append(loadingState("log", "עוד אין פעילות.")); return; }
+  for (const l of st.log.slice(0, 8)) el.append(h("div", { class: "row" },
+    personChip(l.who || "claude"), h("div", { class: "d" }, l.text || ""), h("span", { class: "sub" }, dateHe(l.at))));
+}
+function renderBadges() {
+  const open = st.tasks.filter(t => t.status !== "done").length;
+  const b = $("#badge-tasks"); b.hidden = !open; b.textContent = open;
+  const dec = st.decisions.filter(d => d.status === "open").length;
+  const c = $("#badge-dec"); c.hidden = !dec; c.textContent = dec;
+}
+
+// ---------- tasks ----------
+function stageOptions() { return st.stages.map(sg => [sg._id, sg.title]); }
+function sortTasks(list) {
+  const pr = { high: 0, med: 1, low: 2 };
+  return [...list].sort((a, b) => (pr[a.priority] ?? 3) - (pr[b.priority] ?? 3) || (a.due || "9").localeCompare(b.due || "9") || (a.created_at || "").localeCompare(b.created_at || ""));
+}
+function fillSelect(sel, opts, value, first) {
+  sel.replaceChildren(...(first ? [h("option", { value: "" }, first)] : []), ...opts.map(([v, l]) => h("option", { value: v }, l)));
+  sel.value = value || "";
+}
+function assigneeOptions() { return [["claude", "Claude"], ...personIds().map(id => [id, personName(id)])]; }
+function renderBoardColumnsOnly() { renderBoard(true); }
+function renderBoard(columnsOnly) {
+  const board = $("#board");
+  fillSelect($("#f-assignee"), [...assigneeOptions(), ["__none", "לא משויך"]], st.fAssignee, "כולם");
+  fillSelect($("#f-stage"), stageOptions(), st.fStage, "כל השלבים");
+  $("#new-task").disabled = !canEditUI();
+  board.replaceChildren();
+  if (!st.tasks.length && st.loaded.tasks !== true) { board.append(loadingState("tasks", "")); return; }
+  let list = st.tasks;
+  if (st.fAssignee === "__none") list = list.filter(t => !t.assignee);
+  else if (st.fAssignee) list = list.filter(t => t.assignee === st.fAssignee);
+  if (st.fStage) list = list.filter(t => t.stage === st.fStage);
+  for (const key of Object.keys(STATUS)) {
+    const items = sortTasks(list.filter(t => (t.status || "todo") === key));
+    const col = h("div", { class: "col", "data-status": key },
+      h("div", { class: "col-head" }, h("span", {}, STATUS[key]), h("span", { class: "badge" }, items.length)));
+    col.addEventListener("dragover", e => { if (canEditUI()) { e.preventDefault(); col.classList.add("drop"); } });
+    col.addEventListener("dragleave", () => col.classList.remove("drop"));
+    col.addEventListener("drop", e => { e.preventDefault(); col.classList.remove("drop"); const id = e.dataTransfer.getData("text/plain"); moveTask(id, key); });
+    if (!items.length) col.append(h("p", { class: "empty", style: "padding:6px 4px" }, key === "todo" ? "אין משימות. לחצו \"משימה חדשה\"." : "—"));
+    for (const t of items) col.append(taskCard(t));
+    board.append(col);
+  }
+  if (columnsOnly === true) return;
+  const ed = $("#task-editor-slot");
+  ed.replaceChildren();
+  if (st.editingTask) ed.append(taskEditor(st.editingTask === "new" ? null : st.tasks.find(t => t._id === st.editingTask)));
+  $("#tasks-status").textContent = !canEditUI() ? "מצב צפייה: העריכה זמינה רק כשהשרת מחובר." : "אפשר לגרור כרטיס בין העמודות, או לפתוח אותו ולשנות סטטוס.";
+}
+function taskCard(t) {
+  const over = t.due && t.status !== "done" && t.due < new Date().toISOString().slice(0, 10);
+  const stage = st.stages.find(sg => sg._id === t.stage);
+  const card = h("button", { class: "card", "data-prio": t.priority || "low", draggable: canEditUI() ? "true" : null,
+      onclick: () => { st.editingTask = t._id; renderBoard(); $("#task-editor-slot").scrollIntoView({ block: "nearest" }); } },
+    h("span", { class: "t" }, t.title || ""),
+    h("span", { class: "meta" }, personChip(t.assignee),
+      stage ? h("span", { class: "chip" }, stage.title) : null,
+      t.judge ? h("span", { class: "chip" }, t.judge) : null,
+      t.due ? h("span", { class: over ? "overdue" : "" }, "יעד " + dateHe(t.due)) : null));
+  card.addEventListener("dragstart", e => e.dataTransfer.setData("text/plain", t._id));
+  return card;
+}
+async function moveTask(id, status) {
+  const t = st.tasks.find(x => x._id === id); if (!t || t.status === status) return;
+  try { await write("tasks/" + id, { status, updated_at: nowIso(), updated_by: st.me.id || "" }, "update"); logAct(`"${t.title}" עברה ל"${STATUS[status]}"`); }
+  catch (e) { alertInline("לא ניתן לעדכן את המשימה. " + (e.message || "")); }
+}
+function alertInline(msg) { $("#tasks-status").textContent = msg; }
+function taskEditor(t) {
+  const isNew = !t; t = t || { status: "todo", priority: "med" };
+  const f = {
+    title: h("input", { id: "te-title", value: t.title || "", required: true, maxlength: 200 }),
+    desc: h("textarea", { id: "te-desc" }),
+    status: h("select", { id: "te-status" }), priority: h("select", { id: "te-prio" }), assignee: h("select", { id: "te-assignee" }),
+    stage: h("select", { id: "te-stage" }), judge: h("select", { id: "te-judge" }), due: h("input", { id: "te-due", type: "date", value: t.due || "" }),
+  };
+  f.desc.value = t.desc || "";
+  fillSelect(f.status, Object.entries(STATUS), t.status);
+  fillSelect(f.priority, Object.entries(PRIO), t.priority);
+  fillSelect(f.assignee, assigneeOptions(), t.assignee, "לא משויך");
+  fillSelect(f.stage, stageOptions(), t.stage, "ללא שלב");
+  fillSelect(f.judge, (st.data?.judges || []).map(j => [j.id, j.id + " · " + j.name]), t.judge, "ללא שופט");
+  const ro = !canEditUI();
+  Object.values(f).forEach(x => x.disabled = ro);
+  const msg = h("span", { class: "sub" });
+  const save = async () => {
+    const title = f.title.value.trim(); if (!title) { msg.textContent = "צריך לתת למשימה כותרת."; return; }
+    const body = { title, desc: f.desc.value.trim(), status: f.status.value, priority: f.priority.value, assignee: f.assignee.value, stage: f.stage.value, judge: f.judge.value, due: f.due.value, updated_at: nowIso(), updated_by: st.me.id || "" };
+    try {
+      if (isNew) { const id = newId("t"); await write("tasks/" + id, { ...body, created_at: nowIso(), created_by: st.me.id || "" }); logAct(`נוספה משימה: "${title}"`); }
+      else { await write("tasks/" + t._id, body, "update"); if (body.status !== t.status) logAct(`"${title}" עברה ל"${STATUS[body.status]}"`); }
+      st.editingTask = null; renderBoard();
+    } catch (e) { msg.textContent = "השמירה נכשלה. " + (e.code === "invalid_argument" ? "אין לך הרשאת עריכה." : "נסו שוב."); }
+  };
+  let confirmDel = false;
+  const delBtn = isNew ? null : h("button", { class: "btn ghost", type: "button", disabled: ro, onclick: async () => {
+    if (!confirmDel) { confirmDel = true; delBtn.textContent = "ללחוץ שוב כדי למחוק"; return; }
+    try { await write("tasks/" + t._id, null, "delete"); logAct(`נמחקה משימה: "${t.title}"`); st.editingTask = null; renderBoard(); } catch { msg.textContent = "המחיקה נכשלה."; }
+  } }, "מחיקה");
+  return h("form", { class: "editor", onsubmit: e => { e.preventDefault(); save(); } },
+    h("h3", {}, isNew ? "משימה חדשה" : "עריכת משימה"),
+    h("label", { class: "field" }, "כותרת", f.title),
+    h("label", { class: "field" }, "פירוט", f.desc),
+    h("div", { class: "form-grid" },
+      h("label", { class: "field" }, "סטטוס", f.status), h("label", { class: "field" }, "עדיפות", f.priority),
+      h("label", { class: "field" }, "אחראי", f.assignee), h("label", { class: "field" }, "תאריך יעד", f.due),
+      h("label", { class: "field" }, "שלב מחקר", f.stage), h("label", { class: "field" }, "שופט", f.judge)),
+    !isNew && t.created_at ? h("p", { class: "status-line" }, `נוצרה ${dateHe(t.created_at)} על ידי ${personName(t.created_by || "claude")}` + (t.updated_at ? ` · עודכנה ${dateHe(t.updated_at)}` : "")) : null,
+    h("div", { class: "actions" },
+      h("button", { class: "btn primary", type: "submit", disabled: ro }, isNew ? "הוספה" : "שמירה"),
+      h("button", { class: "btn", type: "button", onclick: () => { st.editingTask = null; renderBoard(); } }, "ביטול"),
+      delBtn, msg));
+}
+$("#new-task").addEventListener("click", () => { st.editingTask = "new"; renderBoard(); });
+$("#f-assignee").addEventListener("change", e => { st.fAssignee = e.target.value; ls.set("fAssignee", st.fAssignee); renderBoard(); });
+$("#f-stage").addEventListener("change", e => { st.fStage = e.target.value; ls.set("fStage", st.fStage); renderBoard(); });
+
+// ---------- decisions ----------
+function decisionRow(d, compact) {
+  const [lab, cls] = { open: ["פתוחה", "warn"], decided: ["הוחלט", "good"], rejected: ["נדחתה", "idle"] }[d.status] || ["", "idle"];
+  const body = h("div", {}, h("div", { class: "t" }, d.title || ""),
+    d.detail ? h("div", { class: "d" }, d.detail) : null,
+    d.resolution ? h("div", { class: "d" }, h("b", {}, "הכרעה: "), d.resolution) : null,
+    h("div", { class: "status-line" }, [d.date ? dateHe(d.date) : "", d.decided_by ? "הכריע/ה: " + personName(d.decided_by) : ""].filter(Boolean).join(" · ")));
+  if (d.status === "open" && canEditUI()) {
+    const note = h("input", { id: "dn-" + d._id, placeholder: "הכרעה או הערה (לא חובה)", style: "flex:1;min-width:160px" });
+    const act = async status => {
+      try {
+        await write("decisions/" + d._id, { status, resolution: note.value.trim(), decided_by: st.me.id || "", decided_at: nowIso(), date: new Date().toISOString().slice(0, 10) }, "update");
+        logAct(`${status === "decided" ? "הוכרעה" : "נדחתה"} שאלה: "${d.title}"`);
+      } catch { note.value = ""; note.placeholder = "השמירה נכשלה, נסו שוב"; }
+    };
+    body.append(h("div", { class: "actions", style: "margin-top:8px" },
+      h("div", { class: "field", style: "flex:1;min-width:160px" }, note),
+      h("button", { class: "btn small primary", type: "button", onclick: () => act("decided") }, "אישור"),
+      h("button", { class: "btn small", type: "button", onclick: () => act("rejected") }, "דחייה")));
+  }
+  return h("div", { class: "row" }, h("span", { class: "pill " + cls }, lab), body, compact ? h("span") : h("span", { class: "sub" }, st.stages.find(x => x._id === d.stage)?.title || ""));
+}
+function renderDecisions() {
+  const el = $("#dec-list"); el.replaceChildren();
+  $("#new-dec").disabled = !canEditUI();
+  const ed = $("#dec-editor-slot"); ed.replaceChildren();
+  if (st.editingDec) ed.append(decEditor());
+  let list = st.decisions;
+  if (st.decFilter === "open") list = list.filter(d => d.status === "open");
+  list = [...list].sort((a, b) => (b.date || b.created_at || "").localeCompare(a.date || a.created_at || ""));
+  if (!list.length) { el.append(loadingState("decisions", st.decFilter === "open" ? "אין החלטות פתוחות." : "עוד אין החלטות.")); return; }
+  for (const d of list) el.append(decisionRow(d, false));
+}
+function decEditor() {
+  const title = h("input", { id: "de-title", maxlength: 200 }), detail = h("textarea", { id: "de-detail" }), stage = h("select", { id: "de-stage" });
+  fillSelect(stage, stageOptions(), "", "ללא שלב");
+  const msg = h("span", { class: "sub" });
+  return h("form", { class: "editor", onsubmit: async e => {
+    e.preventDefault(); const t = title.value.trim(); if (!t) { msg.textContent = "צריך לנסח את השאלה."; return; }
+    try { await write("decisions/" + newId("d"), { title: t, detail: detail.value.trim(), stage: stage.value, status: "open", created_at: nowIso(), created_by: st.me.id || "" }); logAct(`נפתחה שאלה להחלטה: "${t}"`); st.editingDec = null; renderDecisions(); }
+    catch { msg.textContent = "השמירה נכשלה."; }
+  } }, h("h3", {}, "שאלה חדשה להחלטה"), h("label", { class: "field" }, "השאלה", title), h("label", { class: "field" }, "רקע ואפשרויות", detail), h("label", { class: "field" }, "שלב מחקר", stage),
+    h("div", { class: "actions" }, h("button", { class: "btn primary", type: "submit" }, "הוספה"), h("button", { class: "btn", type: "button", onclick: () => { st.editingDec = null; renderDecisions(); } }, "ביטול"), msg));
+}
+$("#new-dec").addEventListener("click", () => { st.editingDec = true; renderDecisions(); });
+$("#d-filter").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; st.decFilter = b.dataset.v; $("#d-filter").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); renderDecisions(); });
+
+// ---------- judges ----------
+const COV_STEPS = [[0, "var(--q0)", "אין פסקי דין"], [1, "var(--q1)", "1–9"], [10, "var(--q2)", "10–49"], [50, "var(--q3)", "50–99"], [100, "var(--q4)", "100–199"], [200, "var(--q6)", "200+"]];
+const covColor = n => { let c = COV_STEPS[0][1]; for (const [min, col] of COV_STEPS) if (n >= min) c = col; return c; };
+function filteredJudges() {
+  const q = st.jSearch.trim();
+  return st.data.judges.filter(j => (!st.jGroup || j.group === st.jGroup) && (!q || j.name.includes(q) || j.id.includes(q.toUpperCase())));
+}
+function renderJudges() {
+  if (!st.data) return;
+  const groups = GROUP_ORDER.filter(g => st.data.judges.some(j => j.group === g));
+  fillSelect($("#j-group"), groups.map(g => [g, GROUP_LABEL[g]]), st.jGroup, "כל הקבוצות");
+  $("#tl-legend").replaceChildren(
+    ...COV_STEPS.map(([, c, l]) => h("span", {}, h("i", { style: `background:${c};border:1px solid var(--line)` }), l)),
+    h("span", {}, h("i", { style: "background:var(--bad);width:3px" }), "סף הגיל שנבחר"),
+    h("span", {}, h("i", { style: "background:transparent;border:2px solid var(--ink)" }), "פרישה / קידום"));
+  renderTimeline(); renderJudgeTable(); renderJudgeCard();
+}
+function renderTimeline() {
+  const list = [...filteredJudges()].sort((a, b) => (a.window_start || 0) - (b.window_start || 0) || a.name.localeCompare(b.name, "he"));
+  const el = $("#timeline"); el.replaceChildren();
+  if (!list.length) { el.append(h("p", { class: "empty" }, "אין שופטים שמתאימים לסינון.")); return; }
+  const y0 = Math.min(...list.map(j => j.window_start)) , y1 = Math.max(...list.map(j => j.window_end));
+  const nameW = 150, cell = Math.max(14, Math.min(22, Math.floor((Math.min(el.clientWidth || 900, 1140) - nameW - 20) / (y1 - y0 + 1)))), rowH = 20, top = 26;
+  const W = nameW + (y1 - y0 + 1) * cell + 12, H = top + list.length * rowH + 8;
+  const svg = s("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "ציר זמן של חלונות המחקר לכל שופט" });
+  const xOf = y => 6 + (y - y0) * cell; // years run left→right; names sit on the right
+  for (let y = y0; y <= y1; y++) if (y % 5 === 0) {
+    svg.append(s("line", { x1: xOf(y) + cell / 2, x2: xOf(y) + cell / 2, y1: top - 4, y2: H - 6, stroke: "var(--line)" }));
+    svg.append(s("text", { x: xOf(y) + cell / 2, y: top - 10, "text-anchor": "middle" }, y));
+  }
+  list.forEach((j, i) => {
+    const y = top + i * rowH, g = s("g", { style: "cursor:pointer" });
+    if (st.jSel === j.id) g.append(s("rect", { x: 0, y: y - 1, width: W, height: rowH, fill: "var(--accent-soft)" }));
+    g.append(s("text", { x: W - 4, y: y + rowH / 2 + 4, "text-anchor": "end", class: "lbl" }, j.name));
+    for (let yr = j.window_start; yr <= j.window_end; yr++) {
+      const n = j.cov[yr] || 0, age = yr - j.birth_year;
+      const r = s("rect", { x: xOf(yr) + 1, y: y + 3, width: cell - 2, height: rowH - 6, rx: 2, fill: covColor(n) });
+      r.addEventListener("mousemove", e => showTip(e, [j.name, `${yr} · גיל ${age}`, `פסקי דין: ${fmt(n)}`, `ערעורים (ראשי): ${fmt(j.apy[yr] || 0)}`, age >= st.th ? `אחרי סף ${st.th}` : `לפני סף ${st.th}`]));
+      r.addEventListener("mouseleave", hideTip);
+      g.append(r);
+    }
+    const thYear = j.birth_year + st.th;
+    if (thYear >= j.window_start && thYear <= j.window_end) g.append(s("rect", { x: xOf(thYear) - 1, y: y + 1, width: 3, height: rowH - 2, fill: "var(--bad)", rx: 1 }));
+    const endX = xOf(j.window_end) + cell - 1;
+    g.append(s("rect", { x: endX - 1, y: y + 2, width: 2, height: rowH - 4, fill: "var(--ink)" }));
+    g.addEventListener("click", () => selectJudge(j.id));
+    svg.append(g);
+  });
+  el.append(svg);
+}
+function selectJudge(id) { st.jSel = id; renderTimeline(); renderJudgeTable(); renderJudgeCard(); $("#judge-card").scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+const J_COLS = [
+  ["id", "מזהה"], ["name", "שם"], ["group_label", "קבוצה"], ["birth_year", "שנת לידה", "n"], ["window", "שנות המחקר"],
+  ["rulings", "פסקי דין", "n"], ["appeals", "ערעורים", "n"], ["decided", "הוכרעו", "n"], ["rev_broad", "שיעור שינוי", "n"], ["birth_quality", "איכות תאריך לידה"],
+];
+function judgeVal(j, k) {
+  if (k === "window") return LRI(`${j.window_start}–${j.window_end}`);
+  if (k === "rev_broad") return j.rev_broad == null ? "—" : pct(j.rev_broad);
+  if (k === "birth_quality") return (j.birth_quality || "").startsWith("exact") ? "מדויק (פרישה ב־70)" : "משוער";
+  if (["rulings", "appeals", "decided", "birth_year"].includes(k)) return k === "birth_year" ? String(j[k] ?? "—") : fmt(j[k]);
+  return j[k] ?? "";
+}
+function renderJudgeTable() {
+  const [sk, dir] = st.jSort;
+  const list = [...filteredJudges()].sort((a, b) => {
+    const ka = sk === "window" ? a.window_start : a[sk], kb = sk === "window" ? b.window_start : b[sk];
+    if (ka == null) return 1; if (kb == null) return -1;
+    return (typeof ka === "number" ? ka - kb : String(ka).localeCompare(String(kb), "he")) * dir;
+  });
+  const t = $("#j-table");
+  t.replaceChildren(
+    h("thead", {}, h("tr", {}, J_COLS.map(([k, l, c]) => h("th", { class: c || "", scope: "col", "aria-sort": sk === k ? (dir > 0 ? "ascending" : "descending") : null, onclick: () => { st.jSort = [k, sk === k ? -dir : 1]; renderJudgeTable(); } }, l + (sk === k ? (dir > 0 ? " ▲" : " ▼") : ""))))),
+    h("tbody", {}, list.map(j => h("tr", { "aria-selected": st.jSel === j.id ? "true" : null, onclick: () => selectJudge(j.id) }, J_COLS.map(([k, , c]) => h("td", { class: c || "" }, judgeVal(j, k)))))));
+}
+function renderJudgeCard() {
+  const el = $("#judge-card");
+  const j = st.data?.judges.find(x => x.id === st.jSel);
+  if (!j) { el.replaceChildren(h("p", { class: "empty" }, "לחצו על שופט בציר הזמן או בטבלה כדי לראות את הכרטיס שלו.")); return; }
+  const cv = safeUrl(j.cv_url);
+  const tasks = st.tasks.filter(t => t.judge === j.id);
+  const endLabel = j.promoted ? `קודם למחוזי ב־${j.promoted}` : j.retired ? `פרש ב־${j.retired} (גיל ${j.retired - j.birth_year})` : "מכהן";
+  el.replaceChildren(h("div", { class: "jcard" },
+    h("div", { class: "panel-head" },
+      h("div", {}, h("div", { class: "eyebrow" }, j.id + " · קבוצה " + j.group_label), h("h2", {}, j.name)),
+      h("div", { class: "actions" }, cv ? h("a", { class: "btn small", href: cv, target: "_blank", rel: "noopener" }, "קורות חיים ב־judgescv") : null,
+        canEditUI() ? h("button", { class: "btn small", onclick: () => { st.editingTask = "new"; location.hash = "#tasks"; setTimeout(() => { const s2 = $("#te-judge"); if (s2) s2.value = j.id; }, 50); } }, "משימה על השופט") : null)),
+    h("div", { class: "jfacts" },
+      fact("שנת לידה", (j.birth_year ?? "—") + ((j.birth_quality || "").startsWith("exact") ? "" : " (משוער)")),
+      fact("מינוי לשלום", j.appointed || "—"),
+      fact("סיום", endLabel),
+      fact("שנות המחקר", LRI(`${j.window_start}–${j.window_end}`) + ` (גיל ${LRI("45–" + (j.window_end - j.birth_year))})`),
+      fact(`שנת סף ${st.th}`, j.birth_year + st.th),
+      fact("פסקי דין בחלון", fmt(j.rulings)),
+      fact("ערעורים שהוכרעו", fmt(j.decided)),
+      fact("שיעור שינוי (רחב)", j.rev_broad == null ? "—" : pct(j.rev_broad)),
+      fact("ערעורים מקושרים לגיל", j.linked_pct == null ? "—" : j.linked_pct + "%")),
+    h("div", {}, h("h3", { style: "margin-bottom:6px" }, "שיעור שינוי וערעורים לפי גיל"), judgeAgeChart(j)),
+    j.courts ? h("p", { class: "sub" }, h("b", {}, "בתי משפט (מספר פסקי דין בתקדין): "), j.courts) : null,
+    j.notes ? h("p", { class: "note" }, j.notes) : null,
+    tasks.length ? h("div", {}, h("h3", { style: "margin-bottom:6px" }, "משימות על השופט"), h("div", { class: "list" }, tasks.map(taskRow))) : null));
+}
+function fact(label, value) { return h("div", {}, h("span", {}, label), h("b", {}, value)); }
+function judgeAgeChart(j) {
+  const rows = j.ages.filter(a => a.age >= 45 && a.age <= 69);
+  const wrap = h("div", { class: "chart" });
+  if (!rows.length) { wrap.append(h("p", { class: "empty" }, "אין נתונים לפי גיל.")); return wrap; }
+  const W = 760, H = 210, L = 40, R = 12, T = 14, B = 34, pw = W - L - R, ph = H - T - B;
+  const a0 = 45, a1 = 69, step = pw / (a1 - a0 + 1), maxD = Math.max(5, ...rows.map(r => r.decided));
+  const svg = s("svg", { class: "fluid", width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "ערעורים ושיעור שינוי לפי גיל" });
+  [0, .25, .5, .75, 1].forEach(v => { const y = T + ph - v * ph; svg.append(s("line", { x1: L, x2: W - R, y1: y, y2: y, stroke: "var(--line)" }), s("text", { x: L - 6, y: y + 4, "text-anchor": "end" }, (v * 100) + "%")); });
+  const thX = L + (st.th - a0) * step;
+  svg.append(s("line", { x1: thX, x2: thX, y1: T, y2: T + ph, stroke: "var(--bad)", "stroke-dasharray": "4 3", "stroke-width": 1.5 }), s("text", { x: thX + 4, y: T + 10 }, "סף " + st.th));
+  for (const r of rows) {
+    const x = L + (r.age - a0) * step, bh = (r.decided / maxD) * ph * 0.45;
+    const bar = s("rect", { x: x + step * 0.2, y: T + ph - bh, width: step * 0.6, height: Math.max(bh, r.decided ? 1 : 0), rx: 2, fill: "var(--q2)" });
+    svg.append(bar);
+    if (r.rev != null && r.decided >= 3) svg.append(s("circle", { cx: x + step / 2, cy: T + ph - r.rev * ph, r: Math.min(7, 3 + Math.sqrt(r.decided)), fill: "var(--s1)", stroke: "var(--surface)", "stroke-width": 2 }));
+    const hit = s("rect", { x, y: T, width: step, height: ph, fill: "transparent" });
+    hit.addEventListener("mousemove", e => showTip(e, [`גיל ${r.age}` + (r.year ? ` · ${r.year}` : ""), `פסקי דין: ${fmt(r.rulings)}`, `ערעורים שהוכרעו: ${fmt(r.decided)}`, `שיעור שינוי: ${r.rev == null ? "—" : pct(r.rev)}` + (r.decided < 3 && r.decided ? " (מעט מדי להצגה)" : "")]));
+    hit.addEventListener("mouseleave", hideTip);
+    svg.append(hit);
+    if (r.age % 5 === 0) svg.append(s("text", { x: x + step / 2, y: H - B + 16, "text-anchor": "middle" }, r.age));
+  }
+  svg.append(s("text", { x: L + pw / 2, y: H - 4, "text-anchor": "middle" }, "גיל ביום פסק הדין המקורי"));
+  wrap.append(svg);
+  return h("div", {}, h("div", { class: "legend" }, h("span", {}, h("i", { style: "background:var(--s1);border-radius:50%" }), "שיעור שינוי (גודל לפי מספר ערעורים, מ־3 ומעלה)"), h("span", {}, h("i", { style: "background:var(--q2)" }), "ערעורים שהוכרעו (יחסי)")), wrap);
+}
+$("#j-search").addEventListener("input", e => { st.jSearch = e.target.value; renderTimeline(); renderJudgeTable(); });
+$("#j-group").addEventListener("change", e => { st.jGroup = e.target.value; renderJudges(); });
+$("#j-th").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; st.th = +b.dataset.v; $("#j-th").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); renderTimeline(); renderJudgeCard(); });
+$("#dl-judges").addEventListener("click", () => {
+  const cols = ["id", "name", "group", "birth_year", "birth_quality", "appointed", "retired", "promoted", "window_start", "window_end", "rulings", "appeals", "decided", "rev_broad", "main_field"];
+  const esc = v => { const t = v == null ? "" : String(v); return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
+  const csv = "\ufeff" + [cols.join(","), ...st.data.judges.map(j => cols.map(c => esc(j[c])).join(","))].join("\n");
+  const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  const a = h("a", { href: url, download: "judges_research_windows.csv" }); document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+});
+
+// ---------- data tab ----------
+let dataDone = false;
+function barChart(el, rows, series, opts = {}) {
+  el.replaceChildren();
+  const W = opts.width || 560, H = opts.height || 240, L = 44, R = 10, T = 12, B = 30, pw = W - L - R, ph = H - T - B;
+  const max = opts.max || Math.max(...rows.map(r => series.reduce((a, s2) => a + (r[s2.key] || 0), 0)));
+  const nice = niceMax(max), step = pw / rows.length, bw = Math.max(2, step - 2);
+  const svg = s("svg", { class: "fluid", width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": opts.label || "" });
+  for (let i = 0; i <= 4; i++) { const v = nice * i / 4, y = T + ph - (v / nice) * ph; svg.append(s("line", { x1: L, x2: W - R, y1: y, y2: y, stroke: "var(--line)" }), s("text", { x: L - 6, y: y + 4, "text-anchor": "end" }, fmt(v))); }
+  rows.forEach((r, i) => {
+    const x = L + i * step + 1; let acc = 0;
+    series.forEach((se, k) => {
+      const v = r[se.key] || 0; if (!v) return;
+      const hgt = (v / nice) * ph, y = T + ph - (acc + v) / nice * ph;
+      const top = k === series.length - 1 || series.slice(k + 1).every(n => !(r[n.key] || 0));
+      svg.append(s("rect", { x, y: y + (acc ? 0 : 0), width: bw, height: Math.max(1, hgt - (acc ? 2 : 0)), rx: top ? 3 : 0, fill: se.color }));
+      acc += v;
+    });
+    const hit = s("rect", { x: L + i * step, y: T, width: step, height: ph, fill: "transparent" });
+    hit.addEventListener("mousemove", e => showTip(e, [String(r.year), ...series.map(se => `${se.label}: ${fmt(r[se.key] || 0)}`)]));
+    hit.addEventListener("mouseleave", hideTip);
+    svg.append(hit);
+    if (r.year % 5 === 0) svg.append(s("text", { x: x + bw / 2, y: H - B + 16, "text-anchor": "middle" }, r.year));
+  });
+  el.append(svg);
+}
+function niceMax(v) { if (v <= 0) return 1; const p = Math.pow(10, Math.floor(Math.log10(v))); for (const m of [1, 2, 2.5, 5, 10]) if (m * p >= v) return m * p; return 10 * p; }
+function renderData() {
+  if (!st.data || dataDone) return; dataDone = true;
+  const p = st.data.pipeline;
+  const cov = p.coverage_by_year.filter(r => r.year >= 1995);
+  barChart($("#cov-chart"), cov, [{ key: "civil", label: "אזרחי", color: "var(--s1)" }, { key: "criminal", label: "פלילי", color: "var(--s2)" }], { label: "פסקי דין לפי שנה" });
+  barChart($("#app-chart"), p.appeals_by_year.filter(r => r.year >= 1995), [{ key: "n", label: "ערעורים", color: "var(--s1)" }], { label: "ערעורים לפי שנה" });
+  // outcomes: horizontal bars
+  const o = p.counts.outcomes_main, total = Object.values(o).reduce((a, b) => a + b, 0);
+  const order = ["accepted", "partial", "remanded", "withdrawn_court_rec", "rejected", "leave_denied", "settled", "withdrawn_other", "other"];
+  const el = $("#outcomes-chart"); el.replaceChildren();
+  const W = 760, rowH = 26, L = 170, H = order.length * rowH + 30, max = Math.max(...order.map(k => o[k] || 0));
+  const svg = s("svg", { class: "fluid", width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "התפלגות תוצאות הערעורים" });
+  order.forEach((k, i) => {
+    const v = o[k] || 0, y = 6 + i * rowH, bw = (v / max) * (W - L - 90);
+    svg.append(s("text", { x: W - 4, y: y + 15, "text-anchor": "end", class: "lbl" }, OUTCOME_LABEL[k]));
+    svg.append(s("rect", { x: W - L - bw, y: y + 4, width: Math.max(bw, 1), height: rowH - 10, rx: 3, fill: CHANGED.has(k) ? "var(--s2)" : "var(--q2)" }));
+    svg.append(s("text", { x: W - L - bw - 6, y: y + 16, "text-anchor": "end", class: "num" }, `${fmt(v)} (${pct(v / total)})`));
+  });
+  el.append(h("div", { class: "legend" }, h("span", {}, h("i", { style: "background:var(--s2)" }), "נספר כ\"שונה\" במדד הרחב"), h("span", {}, h("i", { style: "background:var(--q2)" }), "נשאר / אחר")), svg);
+  $("#outcomes-sub").textContent = `${fmt(total)} ערעורים על פסקי דין סופיים`;
+  // dictionary
+  const dict = [
+    ["יחידת הניתוח", "שופט × גיל. ערעור משויך לגיל השופט ביום מתן פסק הדין המקורי, לא ביום ההכרעה בערעור."],
+    ["המדד הראשי", "שיעור שינוי רחב: (התקבל + חלקית + הוחזר + נמחק בהמלצת בית המשפט) מתוך הערעורים שהוכרעו. השיעור הצר (התקבל בלבד) משני."],
+    ["המכנה", "פסקי דין סופיים שאפשר לערער עליהם. בפלילי סופרים לפי תיק: הכרעת דין וגזר דין באותו תיק נספרים פעם אחת."],
+    ["ערעורים על החלטות ביניים", "מנותחים בנפרד ולא נכנסים למדד הראשי."],
+    ["פשרות", "נשארות במכנה. \"רשות ניתנה והוכרע\" מפוצל לפי התוצאה בפועל."],
+    ["ספי גיל", "55, 58 ו־60. לפי רוזנברג (2026), גיל קידום ממוצע למחוזי הוא 51 (ס\"ת 5.5, מקסימום 64)."],
+    ["קבוצות", "במרוץ: מרכזית, מורחבת וותיקים. מינוי מאוחר: מונו לשלום בגיל 53–58 ולא היו במרוץ. השוואה: קודמו למחוזי, ונבדקים עד הקידום."],
+    ["מקור", "תקדין בלבד. נבו לא נאסף, כי תנאי השימוש שלו אוסרים איסוף אוטומטי בלי אישור בכתב."],
+  ];
+  $("#dictionary").replaceChildren(...dict.map(([t, d]) => h("div", { class: "row", style: "grid-template-columns:180px 1fr" }, h("span", { class: "t" }, t), h("span", { class: "d" }, d))));
+  // sources
+  $("#meta-gen").textContent = "נבנה ב־" + st.data.meta.generated_at;
+  $("#sources").replaceChildren(h("thead", {}, h("tr", {}, h("th", {}, "קובץ"), h("th", {}, "עודכן"), h("th", {}, "טביעת אצבע"))),
+    h("tbody", {}, st.data.meta.sources.filter((v, i, a) => a.findIndex(x => x.file === v.file) === i).map(x => h("tr", { style: "cursor:default" }, h("td", { style: "direction:ltr;text-align:right" }, x.file), h("td", { class: "num" }, x.modified), h("td", { style: "font-family:monospace" }, x.sha256_12)))));
+}
+
+// ---------- findings ----------
+let findingsDone = false;
+function renderFindings() {
+  if (!st.data || findingsDone) return; findingsDone = true;
+  const f = st.data.findings;
+  // age chart: two series (race, late) with CI band
+  const series = [{ key: "race", label: "במרוץ לקידום", color: "var(--s1)" }, { key: "late", label: "מינוי מאוחר (ביקורת)", color: "var(--s2)" }];
+  $("#age-legend").replaceChildren(...series.map(se => h("span", {}, h("i", { style: `background:${se.color}` }), se.label)), h("span", {}, h("i", { style: "background:var(--bad);width:3px" }), "סף 58"));
+  const el = $("#age-chart"); el.replaceChildren();
+  const W = 860, H = 300, L = 46, R = 16, T = 14, B = 36, pw = W - L - R, ph = H - T - B, a0 = 45, a1 = 69;
+  const x = a => L + (a - a0) / (a1 - a0) * pw, y = v => T + ph - v * ph;
+  const svg = s("svg", { class: "fluid", width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "שיעור שינוי בערעור לפי גיל וקבוצה" });
+  [0, .25, .5, .75, 1].forEach(v => svg.append(s("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: "var(--line)" }), s("text", { x: L - 6, y: y(v) + 4, "text-anchor": "end" }, v * 100 + "%")));
+  for (let a = a0; a <= a1; a += 5) svg.append(s("text", { x: x(a), y: H - B + 18, "text-anchor": "middle" }, a));
+  svg.append(s("text", { x: L + pw / 2, y: H - 4, "text-anchor": "middle" }, "גיל ביום פסק הדין המקורי"));
+  svg.append(s("line", { x1: x(58), x2: x(58), y1: T, y2: T + ph, stroke: "var(--bad)", "stroke-dasharray": "4 3", "stroke-width": 1.5 }));
+  for (const se of series) {
+    const rows = f.by_age.filter(r => r.sample === se.key && r.n >= 10).sort((a, b) => a.age - b.age);
+    if (!rows.length) continue;
+    const band = rows.map(r => `${x(r.age)},${y(r.ci_hi)}`).concat([...rows].reverse().map(r => `${x(r.age)},${y(r.ci_lo)}`)).join(" ");
+    svg.append(s("polygon", { points: band, fill: se.color, "fill-opacity": 0.12 }));
+    svg.append(s("polyline", { points: rows.map(r => `${x(r.age)},${y(r.rate)}`).join(" "), fill: "none", stroke: se.color, "stroke-width": 2, "stroke-linejoin": "round" }));
+    rows.forEach(r => {
+      const c = s("circle", { cx: x(r.age), cy: y(r.rate), r: 4, fill: se.color, stroke: "var(--surface)", "stroke-width": 2 });
+      const hit = s("circle", { cx: x(r.age), cy: y(r.rate), r: 10, fill: "transparent" });
+      hit.addEventListener("mousemove", e => showTip(e, [`${se.label} · גיל ${r.age}`, `שיעור שינוי: ${pct(r.rate, 1)}`, `רווח סמך: ${pct(r.ci_lo)}–${pct(r.ci_hi)}`, `ערעורים שהוכרעו: ${fmt(r.n)}`]));
+      hit.addEventListener("mouseleave", hideTip);
+      svg.append(c, hit);
+    });
+  }
+  el.append(svg, h("p", { class: "sub" }, "מוצגים רק גילים עם 10 ערעורים שהוכרעו ומעלה."));
+  // before/after table
+  const gl = { race_all: "במרוץ (כולם)", core: "מרכזית", ext: "מורחבת", ext_old: "ותיקים", late_control: "מינוי מאוחר", comparison: "השוואה" };
+  const ba = f.before_after.filter(r => ["race_all", "late_control"].includes(r.group));
+  $("#ba-table").replaceChildren(h("thead", {}, h("tr", {}, ["סף", "קבוצה", "שופטים", "הפרש ממוצע", "עלו", "מבחן סימן p"].map((t, i) => h("th", { class: i > 1 ? "n" : "" }, t)))),
+    h("tbody", {}, ba.map(r => h("tr", { style: "cursor:default" }, h("td", {}, r.threshold), h("td", {}, gl[r.group] || r.group), h("td", { class: "n" }, r.judges), h("td", { class: "n" }, pp(r.weighted_diff)), h("td", { class: "n" }, LRI(`${r.judges_up}/${r.judges}`)), h("td", { class: "n" }, r.sign_test_p?.toFixed(3))))));
+  // regression table
+  const specLabel = { "S1 race: tenure + field + judge FE": "במרוץ, אפקט קבוע לשופט", "S2 race: field + judge FE + year FE": "במרוץ, + אפקט קבוע לשנה", "S3 placebo late_control only": "פלסבו: מינוי מאוחר", "S4 DiD race vs late_control": "הפרש בהפרשים מול ביקורת" };
+  $("#reg-table").replaceChildren(h("thead", {}, h("tr", {}, ["מפרט", "סף", "מקדם (ט\"ת)", "p", "ערעורים"].map((t, i) => h("th", { class: i > 0 ? "n" : "" }, t)))),
+    h("tbody", {}, f.regressions.sort((a, b) => a.spec.localeCompare(b.spec) || a.threshold - b.threshold).map(r => h("tr", { style: "cursor:default" + (r.threshold === 58 ? ";font-weight:600" : "") },
+      h("td", {}, specLabel[r.spec] || r.spec), h("td", { class: "n" }, r.threshold), h("td", { class: "n" }, LRI(`${pp(r.coef)} (${(r.se * 100).toFixed(1)})`)), h("td", { class: "n" }, r.p?.toFixed(2)), h("td", { class: "n" }, fmt(r.n_appeals))))));
+  // power chart
+  const pel = $("#power-chart"); pel.replaceChildren();
+  const pw2 = 640, ph2 = 220, l = 44, b = 34, t2 = 12, r2 = 16, rows = f.power;
+  const xs = v => l + (v - 20) / (210 - 20) * (pw2 - l - r2), ys = v => t2 + (ph2 - t2 - b) - (v / 20) * (ph2 - t2 - b);
+  const psvg = s("svg", { class: "fluid", width: pw2, height: ph2, viewBox: `0 0 ${pw2} ${ph2}`, role: "img", "aria-label": "אפקט מינימלי שניתן לזהות לפי מספר שופטים" });
+  [0, 5, 10, 15, 20].forEach(v => psvg.append(s("line", { x1: l, x2: pw2 - r2, y1: ys(v), y2: ys(v), stroke: "var(--line)" }), s("text", { x: l - 6, y: ys(v) + 4, "text-anchor": "end" }, v)));
+  psvg.append(s("rect", { x: l, y: ys(8), width: pw2 - l - r2, height: ys(5) - ys(8), fill: "var(--good)", "fill-opacity": 0.12 }), s("text", { x: pw2 - r2 - 4, y: ys(8) - 4, "text-anchor": "end" }, "טווח אפקט סביר"));
+  psvg.append(s("polyline", { points: rows.map(r => `${xs(r.judges_race)},${ys(r.mde_pp_S2)}`).join(" "), fill: "none", stroke: "var(--s1)", "stroke-width": 2 }));
+  rows.forEach(r => { psvg.append(s("circle", { cx: xs(r.judges_race), cy: ys(r.mde_pp_S2), r: 4, fill: "var(--s1)", stroke: "var(--surface)", "stroke-width": 2 }), s("text", { x: xs(r.judges_race), y: ys(r.mde_pp_S2) - 9, "text-anchor": "middle", class: "lbl" }, r.mde_pp_S2), s("text", { x: xs(r.judges_race), y: ph2 - b + 18, "text-anchor": "middle" }, r.judges_race)); });
+  psvg.append(s("text", { x: l + (pw2 - l - r2) / 2, y: ph2 - 4, "text-anchor": "middle" }, "שופטים במרוץ (ובערך אותו מספר בביקורת)"));
+  pel.append(psvg, h("p", { class: "sub" }, "היום יש 32 שופטים במרוץ: אפשר לזהות רק אפקט של כ־15.6 נקודות. לזיהוי של 6–8 נקודות צריך 120–200."));
+}
+
+// ---------- boot ----------
+async function loadData() {
+  try {
+    const [judges, pipeline, findings, meta] = await Promise.all(["judges", "pipeline", "findings", "meta"].map(n => fetch("data/" + n + ".json").then(r => { if (!r.ok) throw new Error(n); return r.json(); })));
+    st.data = { judges, pipeline, findings, meta };
+    renderKpis();
+    route();
+  } catch (e) {
+    console.error(e);
+    $("#kpis").replaceChildren(h("p", { class: "empty" }, "קובצי הנתונים לא נטענו. נסו לרענן את העמוד."));
+  }
+}
+route();
+loadData();
+initStore();
+addEventListener("resize", () => { if (!$('section[data-view="judges"]').hidden) renderTimeline(); });
+})();
+</script>
+</body>
+</html>
