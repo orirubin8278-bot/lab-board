@@ -487,6 +487,7 @@ async function refresh() {
       if (!j.ok) throw new Error(j.error || "server");
       if (st.writing) return;            // a save is in flight; the next refresh picks it up
       applyAll(j.data); st.cached = false;
+      st.verify = (j.verification && j.verification.judges) ? j.verification : null;
       st.backendEmpty = ["tasks", "decisions", "stages", "log"].every(k => !Object.keys(j.data[k] || {}).length);
     } else {
       applyAll(await dataFile("shared.json")); st.cached = true;
@@ -567,6 +568,7 @@ function renderShared() {
     if (!st.editingDec) renderDecisions();
     renderBadges(); renderWho();
     if (st.jSel && st.data) renderJudgeCard();
+    if (st.data && $("#j-table")?.childElementCount) renderJudgeTable();
   }, 0);
 }
 function loadingState(key, emptyText) {
@@ -882,36 +884,57 @@ const J_COLS = [
   ["id", "מזהה"], ["name", "שם"], ["group_label", "קבוצה"], ["birth_year", "שנת לידה", "n"], ["window", "שנות המחקר"],
   ["rulings", "פסקי דין", "n"], ["appeals", "ערעורים", "n"], ["decided", "הוכרעו", "n"], ["rev_broad", "שיעור שינוי", "n"], ["birth_quality", "איכות תאריך לידה"],
 ];
+// ---------- manual verification sheet (session 7b) ----------
+// st.verify comes from the Apps Script doGet: counts and gid per judge_id only.
+function verifyOf(j) { return st.verify ? st.verify.judges[j.id] || null : null; }
+function verifyUrl(v) {
+  const base = safeUrl(st.verify?.sheet_url) || safeUrl(CFG.verifySheetUrl);
+  if (!base || !v || !/^\d+$/.test(v.gid || "")) return null;
+  return base.split("#")[0] + "#gid=" + v.gid;
+}
+function verifyShort(v) { return v ? LRI(`${v.checked_sample || 0}/${v.sample || 0} ✓${v.ok_sample || 0}`) : "—"; }
+function verifyLine(v) {
+  if (!v) return "—";
+  let t = `נבדקו ${fmt(v.checked_sample || 0)} מתוך ${fmt(v.sample || 0)} במדגם · ${fmt(v.ok_sample || 0)} אושרו`;
+  const extra = (v.checked_total || 0) - (v.checked_sample || 0);
+  if (extra > 0) t += ` · עוד ${fmt(extra)} נבדקו מחוץ למדגם`;
+  return t;
+}
+function jCols() { return st.verify ? [...J_COLS, ["verify", "אימות", "n"]] : J_COLS; }
 function judgeVal(j, k) {
   if (k === "window") return LRI(`${j.window_start}–${j.window_end}`);
   if (k === "rev_broad") return j.rev_broad == null ? "—" : pct(j.rev_broad);
   if (k === "birth_quality") return (j.birth_quality || "").startsWith("exact") ? "מדויק (פרישה ב־70)" : "משוער";
+  if (k === "verify") return verifyShort(verifyOf(j));
   if (["rulings", "appeals", "decided", "birth_year"].includes(k)) return k === "birth_year" ? String(j[k] ?? "—") : fmt(j[k]);
   return j[k] ?? "";
 }
 function renderJudgeTable() {
   const [sk, dir] = st.jSort;
   const list = [...filteredJudges()].sort((a, b) => {
-    const ka = sk === "window" ? a.window_start : a[sk], kb = sk === "window" ? b.window_start : b[sk];
+    const key = x => sk === "window" ? x.window_start : sk === "verify" ? (verifyOf(x)?.checked_sample ?? null) : x[sk];
+    const ka = key(a), kb = key(b);
     if (ka == null) return 1; if (kb == null) return -1;
     return (typeof ka === "number" ? ka - kb : String(ka).localeCompare(String(kb), "he")) * dir;
   });
   const t = $("#j-table");
   t.replaceChildren(
-    h("thead", {}, h("tr", {}, J_COLS.map(([k, l, c]) => h("th", { class: c || "", scope: "col", "aria-sort": sk === k ? (dir > 0 ? "ascending" : "descending") : null, onclick: () => { st.jSort = [k, sk === k ? -dir : 1]; renderJudgeTable(); } }, l + (sk === k ? (dir > 0 ? " ▲" : " ▼") : ""))))),
-    h("tbody", {}, list.map(j => h("tr", { "aria-selected": st.jSel === j.id ? "true" : null, onclick: () => selectJudge(j.id) }, J_COLS.map(([k, , c]) => h("td", { class: c || "" }, judgeVal(j, k)))))));
+    h("thead", {}, h("tr", {}, jCols().map(([k, l, c]) => h("th", { class: c || "", scope: "col", "aria-sort": sk === k ? (dir > 0 ? "ascending" : "descending") : null, onclick: () => { st.jSort = [k, sk === k ? -dir : 1]; renderJudgeTable(); } }, l + (sk === k ? (dir > 0 ? " ▲" : " ▼") : ""))))),
+    h("tbody", {}, list.map(j => h("tr", { "aria-selected": st.jSel === j.id ? "true" : null, onclick: () => selectJudge(j.id) }, jCols().map(([k, , c]) => h("td", { class: c || "" }, judgeVal(j, k)))))));
 }
 function renderJudgeCard() {
   const el = $("#judge-card");
   const j = st.data?.judges.find(x => x.id === st.jSel);
   if (!j) { el.replaceChildren(h("p", { class: "empty" }, "לחצו על שופט בציר הזמן או בטבלה כדי לראות את הכרטיס שלו.")); return; }
   const cv = safeUrl(j.cv_url);
+  const ver = verifyOf(j), verUrl = verifyUrl(ver);
   const tasks = st.tasks.filter(t => t.judge === j.id);
   const endLabel = j.promoted ? `קודם למחוזי ב־${j.promoted}` : j.retired ? `פרש ב־${j.retired} (גיל ${j.retired - j.birth_year})` : "מכהן";
   el.replaceChildren(h("div", { class: "jcard" },
     h("div", { class: "panel-head" },
       h("div", {}, h("div", { class: "eyebrow" }, j.id + " · קבוצה " + j.group_label), h("h2", {}, j.name)),
       h("div", { class: "actions" }, cv ? h("a", { class: "btn small", href: cv, target: "_blank", rel: "noopener" }, "קורות חיים ב־judgescv") : null,
+        verUrl ? h("a", { class: "btn small", href: verUrl, target: "_blank", rel: "noopener", title: "הלשונית של השופט בגיליון האימות (נפתח רק למי שהגיליון משותף איתו)" }, "גיליון אימות") : null,
         canEditUI() ? h("button", { class: "btn small", onclick: () => { st.editingTask = "new"; location.hash = "#tasks"; setTimeout(() => { const s2 = $("#te-judge"); if (s2) s2.value = j.id; }, 50); } }, "משימה על השופט") : null)),
     h("div", { class: "jfacts" },
       fact("שנת לידה", (j.birth_year ?? "—") + ((j.birth_quality || "").startsWith("exact") ? "" : " (משוער)")),
@@ -923,7 +946,8 @@ function renderJudgeCard() {
       st.data.gn ? fact("תיקים חדשים מגילוי נאות", fmt(st.data.gn.judges[j.id]?.gn_only || 0)) : null,
       fact("ערעורים שהוכרעו", fmt(j.decided)),
       fact("שיעור שינוי (רחב)", j.rev_broad == null ? "—" : pct(j.rev_broad)),
-      fact("ערעורים מקושרים לגיל", j.linked_pct == null ? "—" : j.linked_pct + "%")),
+      fact("ערעורים מקושרים לגיל", j.linked_pct == null ? "—" : j.linked_pct + "%"),
+      st.verify ? fact("אימות ידני", verifyLine(ver)) : null),
     h("div", {}, h("h3", { style: "margin-bottom:6px" }, "שיעור שינוי וערעורים לפי גיל"), judgeAgeChart(j)),
     j.courts ? h("p", { class: "sub" }, h("b", {}, "בתי משפט (מספר פסקי דין בתקדין): "), j.courts) : null,
     j.notes ? h("p", { class: "note" }, j.notes) : null,

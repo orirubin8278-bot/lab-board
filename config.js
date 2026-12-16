@@ -8,6 +8,10 @@ window.LAB_CONFIG = {
   // היא מונעת כתיבה מבוטים אקראיים, אבל כל מי שיש לו את קישור האתר יכול לראות אותה ולערוך.
   editKey: "39UbsguYlrKoVJ2Ag6r5KtWJ",
 
+  // גיליון האימות הידני (סשן 7א). הקישור לא סודי: הגיליון משותף רק לאנשים ספציפיים.
+  // בסשן 7ב האתר יפתח ממנו את הלשונית של כל שופט (verifySheetUrl + "#gid=<gid>").
+  verifySheetUrl: "https://docs.google.com/spreadsheets/d/1ifhKT_dSQIyEQzYFE4y-KbYr6FfX8t2oHgUQHpMhLFY/edit",
+
   // אנשי הצוות שאפשר לשייך אליהם משימות. אפשר לשנות שמות, אבל לא את ה־id.
   people: [
     { id: "pi", name: "ד\"ר רועי בהרד" },
