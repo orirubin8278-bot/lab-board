@@ -318,7 +318,7 @@ tbody tr[aria-selected="true"]{background:var(--accent-soft)}
 
 <!-- ================= FINDINGS ================= -->
 <section data-view="findings" hidden>
-  <div class="banner" role="note"><b>תרגיל היתכנות, לא תוצאה.</b><span>הסיווג נבדק רק על ידי סוכני Claude, המכנה חלקי, ונבדקו הרבה מפרטים. לא לצטט את המספרים כממצא.</span></div>
+  <div class="banner" role="note"><b>ניתוח ההרחבה (147 שופטים), עם נתונים חלקיים.</b><span id="findings-gaps">הסיווג נבדק רק על ידי סוכני Claude, ונבדקו הרבה מפרטים. לא לצטט את המספרים כממצא.</span></div>
   <div class="panel">
     <div class="panel-head"><div><h2>שיעור השינוי בערעור לפי גיל</h2><p class="sub">שיעור רחב: התקבל, התקבל חלקית, הוחזר או נמחק בהמלצת בית המשפט, מתוך הערעורים שהוכרעו. הרצועה היא רווח סמך של 95%.</p></div></div>
     <div class="legend" id="age-legend"></div>
@@ -331,10 +331,14 @@ tbody tr[aria-selected="true"]{background:var(--accent-soft)}
       <p class="sub">הפרש = שיעור אחרי הסף פחות שיעור לפני הסף, בנקודות אחוז. "במרוץ" = כל השופטים שעוד יכלו להתקדם.</p>
     </div>
     <div class="panel">
-      <div class="panel-head"><h2>רגרסיות עיקריות</h2></div>
+      <div class="panel-head"><h2>המפרט הראשי: אפקט קבוע לשופט ולשנה</h2></div>
       <div class="table-wrap"><table id="reg-table"></table></div>
-      <p class="sub">המקדם בנקודות אחוז, עם טעות התקן בסוגריים.</p>
+      <p class="sub">שיעור קבלה: שינוי בנקודות אחוז. שיעור ערעור: שינוי באחוזים. טעות התקן בסוגריים, * = p&lt;0.05. מול הביקורת בסף 55 התוצאה לא תקפה (מעט ערעורים לפני 55).</p>
     </div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><div><h2>ניתוחים משניים</h2><p class="sub">אותו מפרט (אפקט קבוע לשופט ולשנה) על מדגמים אחרים. הדוח המלא: ממצאי_150.md.</p></div></div>
+    <div class="table-wrap"><table id="sec-table"></table></div>
   </div>
   <div class="panel">
     <div class="panel-head"><div><h2>כמה שופטים צריך?</h2><p class="sub">האפקט הקטן ביותר שאפשר לזהות (בנקודות אחוז) לפי מספר השופטים במרוץ. אפקט סביר הוא 5–8 נקודות.</p></div></div>
@@ -1078,22 +1082,44 @@ function renderFindings() {
   const ba = f.before_after.filter(r => ["race_all", "late_control"].includes(r.group));
   $("#ba-table").replaceChildren(h("thead", {}, h("tr", {}, ["סף", "קבוצה", "שופטים", "הפרש ממוצע", "עלו", "מבחן סימן p"].map((t, i) => h("th", { class: i > 1 ? "n" : "" }, t)))),
     h("tbody", {}, ba.map(r => h("tr", { style: "cursor:default" }, h("td", {}, r.threshold), h("td", {}, gl[r.group] || r.group), h("td", { class: "n" }, r.judges), h("td", { class: "n" }, pp(r.weighted_diff)), h("td", { class: "n" }, LRI(`${r.judges_up}/${r.judges}`)), h("td", { class: "n" }, r.sign_test_p?.toFixed(3))))));
-  // regression table
-  const specLabel = { "S1 race: tenure + field + judge FE": "במרוץ, אפקט קבוע לשופט", "S2 race: field + judge FE + year FE": "במרוץ, + אפקט קבוע לשנה", "S3 placebo late_control only": "פלסבו: מינוי מאוחר", "S4 DiD race vs late_control": "הפרש בהפרשים מול ביקורת" };
-  $("#reg-table").replaceChildren(h("thead", {}, h("tr", {}, ["מפרט", "סף", "מקדם (ט\"ת)", "p", "ערעורים"].map((t, i) => h("th", { class: i > 0 ? "n" : "" }, t)))),
-    h("tbody", {}, f.regressions.sort((a, b) => a.spec.localeCompare(b.spec) || a.threshold - b.threshold).map(r => h("tr", { style: "cursor:default" + (r.threshold === 58 ? ";font-weight:600" : "") },
-      h("td", {}, specLabel[r.spec] || r.spec), h("td", { class: "n" }, r.threshold), h("td", { class: "n" }, LRI(`${pp(r.coef)} (${(r.se * 100).toFixed(1)})`)), h("td", { class: "n" }, r.p?.toFixed(2)), h("td", { class: "n" }, fmt(r.n_appeals))))));
+  // main table: both measures, main spec (S2) and DiD (S4), thresholds 55/58/60
+  const sm = f.summary || {};
+  if (sm.judges) $("#findings-gaps").textContent = `${sm.race_judges} שופטים במרוץ, ${sm.late_judges} בביקורת. ` +
+    (sm.gn_denominator_pending_judges ? `ל־${sm.gn_denominator_pending_judges} שופטים המכנה עדיין חלקי. ` : "") +
+    (sm.gn_appeals_included ? "" : `ערעורים מגילוי נאות (${fmt(sm.gn_appeals_pending_cases)} תיקים) עוד לא נכללו. `) +
+    "הסיווג נבדק רק על ידי סוכני Claude, ונבדקו הרבה מפרטים. לא לצטט את המספרים כממצא.";
+  const star = p => p < 0.05 ? "*" : "";
+  const chg = (c, se) => LRI(`${c >= 0 ? "+" : "−"}${Math.abs((Math.exp(c) - 1) * 100).toFixed(0)}% (${(se * 100).toFixed(0)})`);
+  const mainRows = [
+    ["שיעור קבלה (רחב), במרוץ", r => r.outcome === "rev_broad" && r.spec.startsWith("S2"), false],
+    ["שיעור קבלה (צר), במרוץ", r => r.outcome === "rev_strict" && r.spec.startsWith("S2"), false],
+    ["שיעור קבלה (רחב), מול ביקורת", r => r.outcome === "rev_broad" && r.spec.startsWith("S4"), false],
+    ["שיעור ערעור, במרוץ", r => r.numerator === "n_appealed" && r.spec.startsWith("S2 "), true],
+    ["שיעור ערעור, מול ביקורת", r => r.numerator === "n_appealed" && r.spec.startsWith("S4"), true],
+  ];
+  $("#reg-table").replaceChildren(h("thead", {}, h("tr", {}, ["מדד", "סף 55", "סף 58", "סף 60"].map((t, i) => h("th", { class: i ? "n" : "" }, t)))),
+    h("tbody", {}, mainRows.map(([lab, fn, isRate], k) => h("tr", { style: "cursor:default" + (k === 0 ? ";font-weight:600" : "") }, h("td", {}, lab),
+      ...[55, 58, 60].map(t => { const r = (f.main || []).find(x => fn(x) && x.threshold === t);
+        return h("td", { class: "n", style: t === 58 ? "background:var(--surface-2, rgba(0,0,0,.03))" : "" }, !r ? "—" : (isRate ? chg(r.coef, r.se) : LRI(`${pp(r.coef)} (${(r.se * 100).toFixed(1)})`)) + (r ? star(r.p) : "")); })))));
+  // secondary analyses
+  const secOrder = [...new Set((f.secondary || []).map(r => r.analysis))];
+  $("#sec-table").replaceChildren(h("thead", {}, h("tr", {}, ["ניתוח", "שופטים", "קבלה 55", "קבלה 58", "קבלה 60", "ערעור 55", "ערעור 58", "ערעור 60"].map((t, i) => h("th", { class: i ? "n" : "" }, t)))),
+    h("tbody", {}, secOrder.map(a => { const rs = f.secondary.filter(r => r.analysis === a);
+      const cell = (m, t) => { const r = rs.find(x => x.measure === m && x.threshold === t); return h("td", { class: "n" }, !r ? "—" : (m === "appeal_rate" ? chg(r.coef, r.se) : LRI(`${pp(r.coef)} (${(r.se * 100).toFixed(1)})`)) + (r ? star(r.p) : "")); };
+      return h("tr", { style: "cursor:default" + (a === "all" ? ";font-weight:600" : "") }, h("td", {}, rs[0].label), h("td", { class: "n" }, Math.max(...rs.filter(r => r.measure === "reversal_broad").map(r => r.n_judges))),
+        cell("reversal_broad", 55), cell("reversal_broad", 58), cell("reversal_broad", 60), cell("appeal_rate", 55), cell("appeal_rate", 58), cell("appeal_rate", 60)); })));
   // power chart
   const pel = $("#power-chart"); pel.replaceChildren();
   const pw2 = 640, ph2 = 220, l = 44, b = 34, t2 = 12, r2 = 16, rows = f.power;
-  const xs = v => l + (v - 20) / (210 - 20) * (pw2 - l - r2), ys = v => t2 + (ph2 - t2 - b) - (v / 20) * (ph2 - t2 - b);
+  const xMax = Math.max(210, ...rows.map(r => r.judges_race)) + 10, yMax = Math.max(20, Math.ceil(Math.max(...rows.map(r => r.mde_pp_S2)) / 5) * 5);
+  const xs = v => l + (v - 20) / (xMax - 20) * (pw2 - l - r2), ys = v => t2 + (ph2 - t2 - b) - (v / yMax) * (ph2 - t2 - b);
   const psvg = s("svg", { class: "fluid", width: pw2, height: ph2, viewBox: `0 0 ${pw2} ${ph2}`, role: "img", "aria-label": "אפקט מינימלי שניתן לזהות לפי מספר שופטים" });
-  [0, 5, 10, 15, 20].forEach(v => psvg.append(s("line", { x1: l, x2: pw2 - r2, y1: ys(v), y2: ys(v), stroke: "var(--line)" }), s("text", { x: l - 6, y: ys(v) + 4, "text-anchor": "end" }, v)));
+  [0, 5, 10, 15, 20, 25, 30].filter(v => v <= yMax).forEach(v => psvg.append(s("line", { x1: l, x2: pw2 - r2, y1: ys(v), y2: ys(v), stroke: "var(--line)" }), s("text", { x: l - 6, y: ys(v) + 4, "text-anchor": "end" }, v)));
   psvg.append(s("rect", { x: l, y: ys(8), width: pw2 - l - r2, height: ys(5) - ys(8), fill: "var(--good)", "fill-opacity": 0.12 }), s("text", { x: pw2 - r2 - 4, y: ys(8) - 4, "text-anchor": "end" }, "טווח אפקט סביר"));
   psvg.append(s("polyline", { points: rows.map(r => `${xs(r.judges_race)},${ys(r.mde_pp_S2)}`).join(" "), fill: "none", stroke: "var(--s1)", "stroke-width": 2 }));
   rows.forEach(r => { psvg.append(s("circle", { cx: xs(r.judges_race), cy: ys(r.mde_pp_S2), r: 4, fill: "var(--s1)", stroke: "var(--surface)", "stroke-width": 2 }), s("text", { x: xs(r.judges_race), y: ys(r.mde_pp_S2) - 9, "text-anchor": "middle", class: "lbl" }, r.mde_pp_S2), s("text", { x: xs(r.judges_race), y: ph2 - b + 18, "text-anchor": "middle" }, r.judges_race)); });
   psvg.append(s("text", { x: l + (pw2 - l - r2) / 2, y: ph2 - 4, "text-anchor": "middle" }, "שופטים במרוץ (ובערך אותו מספר בביקורת)"));
-  pel.append(psvg, h("p", { class: "sub" }, "היום יש 32 שופטים במרוץ: אפשר לזהות רק אפקט של כ־15.6 נקודות. לזיהוי של 6–8 נקודות צריך 120–200."));
+  pel.append(psvg, h("p", { class: "sub" }, sm.mde_pp_S2_now ? `היום יש ${sm.race_judges_in_S2} שופטים במרוץ עם ערעורים: אפשר לזהות אפקט של כ־${sm.mde_pp_S2_now} נקודות (ב־DiD: ${sm.mde_pp_DiD_now}). בפיילוט, עם 32 שופטים, זה היה כ־15.6.` : ""));
 }
 
 // ---------- boot ----------
